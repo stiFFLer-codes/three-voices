@@ -1,23 +1,34 @@
 # Three Voices
 
-Code and artifacts for the paper **"Three Voices: Uncertainty-Gated Rendering
-of a Maternal-Health Risk Alarm for Mothers, Community Health Workers, and
-Clinicians"** by Maitreya Sapariya and Aditi Patil.
+*Three Voices: Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm for Mothers, Community Health Workers, and Clinicians*
 
-Three Voices renders one maternal-health risk prediction as three action
-signals: a decomposition for a clinician, a referral card for a community
-health worker, and a three-lamp visual with one spoken Hindi sentence for the
-mother. When a high-risk call falls within a fixed top-two margin of 0.15, red
-is withheld from the health worker and the mother and replaced by amber, which
-still asks for follow-up; the clinician sees the probabilities unchanged. The
-work uses only the public UCI Maternal Health Risk dataset and makes no claim
-to predict real patients' outcomes; no user study has been run.
+Maitreya Sapariya, A. D. Patel Institute of Technology (ADIT), CVM University, ORCID [0009-0003-9346-3775](https://orcid.org/0009-0003-9346-3775)\
+Aditi Patil, Smt. B. K. Shah Medical Institute & Research Centre, Sumandeep Vidyapeeth
 
-The compiled paper is [`paper/main.pdf`](paper/main.pdf); its LaTeX sources
-and `main.bbl` are in [`paper/`](paper/). Every release is archived on Zenodo
-under the concept DOI
-[10.5281/zenodo.22252076](https://doi.org/10.5281/zenodo.22252076), which
-resolves to the latest version.
+Complete manuscript (December 2026).
+
+[Manuscript PDF](paper/main.pdf) · Manuscript DOI [10.5281/zenodo.25368501](https://doi.org/10.5281/zenodo.25368501) · Code and data DOI [10.5281/zenodo.22252076](https://doi.org/10.5281/zenodo.22252076)
+
+<p align="center"><img src="results/figures/tier_clinician_boundary_mid.png" width="32%" alt="Clinician tier: signed SHAP contributions, all three class probabilities and the raw readings">
+  <img src="results/figures/tier_asha_boundary_mid.png" width="32%" alt="Community health worker (ASHA) tier: the band header, two factors and one next step">
+  <img src="results/figures/tier_mother_boundary_mid.png" width="32%" alt="Mother tier: the three-lamp visual with amber lit and red dark"></p>
+
+*Row 426 of the deduplicated set, scored out of fold and rendered for all three readers.
+The clinician panel carries the near-tie intact at 0.382 against 0.384.
+The card and the lamp carry the derated band, and the red they would otherwise have shown is withheld from both.
+Amber still tells the mother to get checked.*
+
+## Abstract
+
+Three Voices renders one maternal-health risk prediction as three action signals: a decomposition for a clinician, a referral card for a community health worker, and a three-lamp visual with one spoken Hindi sentence for the mother.
+One band (green, amber or red) is computed from the model's class probabilities.
+When a high-risk call falls within a fixed top-two margin of 0.15, red is withheld from the health worker and the mother and replaced by amber, which still asks for follow-up; the clinician sees the probabilities unchanged.
+All text comes from fixed templates; SHAP attributions supply the card's drivers, and no language model runs at inference.
+On out-of-fold scores from the UCI Maternal Health Risk dataset, the gate derates 11 of 114 high-risk calls; 3 of those 11 are truly high-risk, against 78 of the 103 it keeps.
+It does not address the 14 high-risk records the model labels low.
+We also quantify benchmark leakage: 561 of the 1012 usable rows duplicate an earlier row, and keeping them raises macro-recall from 0.580 to 0.859 under the same cross-validation.
+The evaluation is a formative heuristic inspection by one author; no user study has been run.
+Five commands regenerate every table and rendering.
 
 ## Reproducing the results
 
@@ -68,8 +79,15 @@ in place and still report success.
 |---|---|
 | `src/` | The pipeline: `config.py` (seed, paths), `data.py`, `model.py`, `explain.py`, `render.py`, `evaluate.py` |
 | `results/` | Every figure, table and audio file the paper reports, written by the five commands |
-| `paper/` | LaTeX sources, `refs.bib`, `main.bbl` and the compiled `main.pdf` |
+| `paper/` | LaTeX sources, `refs.bib`, `main.bbl`, the compiled `main.pdf` and its CC BY 4.0 licence (`LICENSE.md`) |
 | `data/` | Dataset provenance and licence; the cached CSV is not committed |
+
+## Limitations
+
+The evaluation is a formative heuristic inspection by one author, and no user study has been run.
+The work uses one public dataset, in which 561 of the 1012 usable rows duplicate an earlier row, and it makes no claim to predict real patients' outcomes.
+The gate does not address the 14 high-risk records the model labels low.
+The Hindi audio comes from a general-purpose speech engine that is not tuned for Indian-language health speech, so it is not deployment-grade.
 
 ## Authors
 
@@ -87,12 +105,36 @@ design input, Writing – review & editing.
 
 ## How to cite
 
-GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff).
-In text form:
+GitHub's "Cite this repository" button reads [`CITATION.cff`](CITATION.cff). Please cite the manuscript:
 
-> Sapariya, M., & Patil, A. (2026). *Three Voices: code and artifacts for
-> Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm* (Version 1.1.0)
-> [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.22252076
+> Sapariya, M., & Patil, A. (2026). *Three Voices: Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm for Mothers, Community Health Workers, and Clinicians*. Zenodo. https://doi.org/10.5281/zenodo.25368501
+
+```bibtex
+@misc{sapariya2026threevoices,
+  author    = {Sapariya, Maitreya and Patil, Aditi},
+  title     = {Three Voices: Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm for Mothers, Community Health Workers, and Clinicians},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25368501},
+  url       = {https://doi.org/10.5281/zenodo.25368501}
+}
+```
+
+To cite the code and results:
+
+> Sapariya, M., & Patil, A. (2026). *Three Voices: code and artifacts for Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm* (Version 1.2.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.22252076
+
+```bibtex
+@software{sapariya2026threevoices_code,
+  author    = {Sapariya, Maitreya and Patil, Aditi},
+  title     = {Three Voices: code and artifacts for Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm},
+  year      = {2026},
+  version   = {1.2.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.22252076},
+  url       = {https://doi.org/10.5281/zenodo.22252076}
+}
+```
 
 Please also cite the dataset (its CC BY 4.0 licence requires attribution):
 
@@ -102,7 +144,7 @@ Please also cite the dataset (its CC BY 4.0 licence requires attribution):
 ## Licences
 
 - Code: MIT, see [`LICENSE`](LICENSE).
-- Paper: the text and figures of paper/main.pdf and its LaTeX sources are licensed CC BY 4.0, the same licence as the arXiv version.
+- Paper: CC BY 4.0, see [`paper/LICENSE.md`](paper/LICENSE.md).
 - Dataset: UCI Maternal Health Risk (id 863) by Marzia Ahmed (2020), CC BY
   4.0. It is not redistributed here; `python -m src.data` downloads it. See
   [`data/README.md`](data/README.md).

@@ -10,11 +10,35 @@ authors:
   - family-names: Patil
     given-names: Aditi
     affiliation: "Smt. B. K. Shah Medical Institute & Research Centre"
-version: 1.1.0
-date-released: "2026-10-12"
+version: 1.2.0
+date-released: "2026-12-18"
 doi: 10.5281/zenodo.22252076
 license: MIT
 repository-code: "https://github.com/stiFFLer-codes/three-voices"
+keywords:
+  - maternal health
+  - explainable AI
+  - uncertainty
+  - community health workers
+  - human-computer interaction
+  - SHAP
+  - Hindi
+preferred-citation:
+  type: article
+  title: "Three Voices: Uncertainty-Gated Rendering of a Maternal-Health Risk Alarm for Mothers, Community Health Workers, and Clinicians"
+  authors:
+    - family-names: Sapariya
+      given-names: Maitreya
+      affiliation: "A. D. Patel Institute of Technology (ADIT)"
+      orcid: "https://orcid.org/0009-0003-9346-3775"
+    - family-names: Patil
+      given-names: Aditi
+      affiliation: "Smt. B. K. Shah Medical Institute & Research Centre"
+  year: 2026
+  doi: 10.5281/zenodo.25368501
+  publisher:
+    name: "Zenodo"
+  url: "https://doi.org/10.5281/zenodo.25368501"
 references:
   - type: data
     title: "Maternal Health Risk"

@@ -14,10 +14,26 @@
     }
   ],
   "license": "MIT",
+  "keywords": [
+    "maternal health",
+    "explainable AI",
+    "uncertainty",
+    "community health workers",
+    "human-computer interaction",
+    "SHAP",
+    "Hindi"
+  ],
   "related_identifiers": [
     {
       "identifier": "10.24432/C5DP5D",
-      "relation": "references"
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25368501",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint",
+      "scheme": "doi"
     }
   ]
 }

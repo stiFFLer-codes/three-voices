@@ -9,7 +9,7 @@ env/
 # Data cache (regenerate with: python -m src.data)
 data/raw/*.csv
 
-# Models (regenerable) — comment out if you want to track them
+# Models (regenerable)
 models/*.pkl
 models/*.joblib
 
@@ -23,24 +23,21 @@ desktop.ini
 *.swp
 *~
 
-# Internal working notes (decision log, revision briefs, audits, assistant
-# configuration), kept locally and not tracked. Moved out of tracking on
-# 2026-10-12; earlier versions remain in git history.
+# Local working notes and tool configuration (not tracked)
 notes/
 CLAUDE.md
 .claude/
 
-# Summer-school binaries (kept locally, not tracked). Do NOT add *.pdf —
-# a future manuscript PDF must stay trackable.
+# Personal files kept outside version control. Do not add *.pdf here:
+# paper/main.pdf is tracked.
 *.pptx
 COG1_Submission_Maitreya.pdf
 
-# Scaffold / packaging archives, including the arXiv upload tarball.
+# Archives
 *.zip
 *.tar.gz
 
-# LaTeX build artifacts (main.pdf and main.bbl stay tracked: the bbl is what
-# arXiv wants, and the PDF is the reviewable deliverable)
+# LaTeX build artifacts (paper/main.pdf and paper/main.bbl stay tracked)
 paper/*.aux
 paper/*.log
 paper/*.out
@@ -48,6 +45,3 @@ paper/*.blg
 paper/*.synctex.gz
 paper/pass*.txt
 paper/bibtex.txt
-
-# arXiv upload staging dir, rebuilt by the ARXIV_SUBMISSION.md packaging block
-arxiv/
