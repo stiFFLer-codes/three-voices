@@ -9,9 +9,9 @@ Complete manuscript (December 2026).
 
 [Manuscript PDF](paper/main.pdf) · Manuscript DOI [10.5281/zenodo.25368501](https://doi.org/10.5281/zenodo.25368501) · Code and data DOI [10.5281/zenodo.22252076](https://doi.org/10.5281/zenodo.22252076)
 
-<p align="center"><img src="results/figures/tier_clinician_boundary_mid.png" width="32%" alt="Clinician tier: signed SHAP contributions, all three class probabilities and the raw readings">
-  <img src="results/figures/tier_asha_boundary_mid.png" width="32%" alt="Community health worker (ASHA) tier: the band header, two factors and one next step">
-  <img src="results/figures/tier_mother_boundary_mid.png" width="32%" alt="Mother tier: the three-lamp visual with amber lit and red dark"></p>
+<p align="center"><img src="results/figures/tier_clinician_boundary_mid.png" width="44%" alt="Clinician tier: signed SHAP contributions, all three class probabilities and the raw readings">
+  <img src="results/figures/tier_asha_boundary_mid.png" width="40%" alt="Community health worker (ASHA) tier: the band header, two factors and one next step">
+  <img src="results/figures/tier_mother_boundary_mid.png" width="12%" alt="Mother tier: the three-lamp visual with amber lit and red dark"></p>
 
 *Row 426 of the deduplicated set, scored out of fold and rendered for all three readers.
 The clinician panel carries the near-tie intact at 0.382 against 0.384.
